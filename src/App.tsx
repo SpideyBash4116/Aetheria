@@ -13,15 +13,48 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Sparkles, Info } from 'lucide-react';
 
 const INITIAL_STATE: WorldState = {
-  age: 0,
-  population: 0,
-  temperature: 15,
-  humidity: 40,
-  stability: 100,
-  biomes: ['Void'],
-  civilizationLevel: 'Primordial',
-  moons: [],
-  lastEvent: 'The Great Awakening',
+  age: 4,
+  population: 25000000,
+  temperature: 14,
+  humidity: 58,
+  stability: 92,
+  biomes: ['Oceans', 'Continents', 'Lush Forests', 'Arid Deserts'],
+  civilizationLevel: 'Tribal',
+  civilizations: [
+    {
+      name: "Roman",
+      description: "A disciplined society focused on engineering, law, and conquest.",
+      traits: ["Disciplined", "Engineers", "Expansionist"],
+      population: 5000000,
+      techLevel: 25
+    },
+    {
+      name: "Chinese",
+      description: "An ancient civilization with deep philosophical roots and advanced bureaucracy.",
+      traits: ["Philosophical", "Bureaucratic", "Inventive"],
+      population: 8000000,
+      techLevel: 28
+    },
+    {
+      name: "Greek",
+      description: "A collection of city-states celebrating art, philosophy, and early democracy.",
+      traits: ["Artistic", "Philosophical", "Democratic"],
+      population: 3000000,
+      techLevel: 30
+    }
+  ],
+  moons: [
+    {
+      id: 'luna-prime',
+      name: 'Luna',
+      age: 3,
+      size: 12,
+      color: '#cbd5e1',
+      orbitRadius: 220,
+      angle: Math.PI / 4
+    }
+  ],
+  lastEvent: 'The Dawn of the Blue Marble',
 };
 
 export default function App() {

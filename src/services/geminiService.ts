@@ -25,8 +25,10 @@ export async function evolveWorld(
        - If the action is "CreateLife", increase population significantly and add new biomes.
        - If the element is "Water", create aquatic life. 
        - If "Earth", create terrestrial life.
-    3. CIVILIZATION: If population > 1000, describe the dominant civilization.
-       - Provide a name, description, traits, and techLevel (0-100).
+    3. CIVILIZATIONS: Manage up to 10 specific civilizations based on the world's state:
+       - Roman, Mongolian, Chinese, Greek, European, Tribal, Scandinavian, Russian/Slavic, Incan, Aztec.
+       - Civilizations should rise, fall, or merge based on population, stability, and actions.
+       - Provide a name, description, traits, and techLevel (0-100) for each active civilization.
     4. STATE UPDATES: Update all numerical values (population, temperature, etc.) based on the action.
 
     Based on this action and the current state, determine the new state of the world and write a chronicle entry.
@@ -56,14 +58,17 @@ export async function evolveWorld(
               stability: { type: Type.NUMBER },
               biomes: { type: Type.ARRAY, items: { type: Type.STRING } },
               civilizationLevel: { type: Type.STRING },
-              civilization: {
-                type: Type.OBJECT,
-                properties: {
-                  name: { type: Type.STRING },
-                  description: { type: Type.STRING },
-                  traits: { type: Type.ARRAY, items: { type: Type.STRING } },
-                  population: { type: Type.NUMBER },
-                  techLevel: { type: Type.NUMBER },
+              civilizations: {
+                type: Type.ARRAY,
+                items: {
+                  type: Type.OBJECT,
+                  properties: {
+                    name: { type: Type.STRING },
+                    description: { type: Type.STRING },
+                    traits: { type: Type.ARRAY, items: { type: Type.STRING } },
+                    population: { type: Type.NUMBER },
+                    techLevel: { type: Type.NUMBER },
+                  },
                 },
               },
               moons: {

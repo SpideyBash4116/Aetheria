@@ -142,15 +142,16 @@ export const WorldCanvas: React.FC<WorldCanvasProps> = ({ state }) => {
           {Array.from({ length: lifeCount }).map((_, i) => {
             const angle = (i / lifeCount) * Math.PI * 2;
             const r = planetRadius * (0.5 + Math.random() * 0.4);
+            const hasCiv = state.civilizations.length > 0;
             return (
               <Circle
                 key={i}
                 x={Math.cos(angle) * r}
                 y={Math.sin(angle) * r}
-                radius={state.civilization ? 2 : 1}
-                fill={state.civilization ? "#fbbf24" : "#fff"}
+                radius={hasCiv ? 2 : 1}
+                fill={hasCiv ? "#fbbf24" : "#fff"}
                 opacity={0.8}
-                shadowBlur={state.civilization ? 5 : 0}
+                shadowBlur={hasCiv ? 5 : 0}
                 shadowColor="#fbbf24"
               />
             );
@@ -226,39 +227,43 @@ export const WorldCanvas: React.FC<WorldCanvasProps> = ({ state }) => {
       </div>
 
       {/* Civilization Button */}
-      {state.civilization && (
+      {state.civilizations.length > 0 && (
         <button
           onClick={() => setShowCivDetails(!showCivDetails)}
           className="absolute top-24 left-8 flex items-center gap-3 px-4 py-2 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-400 text-xs font-bold uppercase tracking-widest hover:bg-amber-500/30 transition-all"
         >
           <Users size={14} />
-          View Civilization
+          View Civilizations ({state.civilizations.length})
         </button>
       )}
 
       {/* Civilization Details Overlay */}
       <AnimatePresence>
-        {showCivDetails && state.civilization && (
+        {showCivDetails && state.civilizations.length > 0 && (
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -20 }}
-            className="absolute top-36 left-8 w-72 bg-black/60 backdrop-blur-xl border border-white/10 rounded-2xl p-6 space-y-4"
+            className="absolute top-36 left-8 w-80 max-h-[60vh] overflow-y-auto bg-black/60 backdrop-blur-xl border border-white/10 rounded-2xl p-6 space-y-6 scrollbar-hide"
           >
-            <div className="space-y-1">
-              <h3 className="text-amber-400 font-serif text-xl italic">{state.civilization.name}</h3>
-              <p className="text-[10px] text-white/40 uppercase tracking-widest">Level {state.civilization.techLevel} Civilization</p>
-            </div>
-            <p className="text-xs text-white/70 leading-relaxed italic">
-              "{state.civilization.description}"
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {state.civilization.traits.map((trait, i) => (
-                <span key={i} className="px-2 py-1 rounded bg-white/5 border border-white/10 text-[9px] uppercase tracking-tighter text-white/50">
-                  {trait}
-                </span>
-              ))}
-            </div>
+            {state.civilizations.map((civ, idx) => (
+              <div key={idx} className="space-y-3 border-b border-white/5 pb-4 last:border-0 last:pb-0">
+                <div className="space-y-1">
+                  <h3 className="text-amber-400 font-serif text-xl italic">{civ.name}</h3>
+                  <p className="text-[10px] text-white/40 uppercase tracking-widest">Level {civ.techLevel} Civilization • Pop: {civ.population.toLocaleString()}</p>
+                </div>
+                <p className="text-xs text-white/70 leading-relaxed italic">
+                  "{civ.description}"
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {civ.traits.map((trait, i) => (
+                    <span key={i} className="px-2 py-1 rounded bg-white/5 border border-white/10 text-[9px] uppercase tracking-tighter text-white/50">
+                      {trait}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
           </motion.div>
         )}
       </AnimatePresence>

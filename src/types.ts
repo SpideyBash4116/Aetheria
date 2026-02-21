@@ -26,7 +26,7 @@ export interface WorldState {
   stability: number; // 0 to 100
   biomes: string[];
   civilizationLevel: 'Primordial' | 'Tribal' | 'Industrial' | 'Celestial' | 'Void';
-  civilization?: Civilization;
+  civilizations: Civilization[];
   moons: Moon[];
   lastEvent: string;
 }
